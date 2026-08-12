@@ -2,998 +2,440 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SHOPZO V3 - Shop Everything</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOPZO - Online Shopping</title>
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 :root{
-    --primary:#ff3f6c;
-    --primary2:#ff6587;
-    --purple:#7c3aed;
-    --green:#168544;
-    --orange:#ff6b35;
-    --text:#222;
+    --primary:#6c4cff;
+    --primary2:#9b6cff;
+    --bg:#f5f6fb;
+    --card:#ffffff;
+    --text:#171717;
     --muted:#777;
-    --bg:#f7f7f8;
-    --card:#fff;
-    --border:#e5e5e5;
+    --border:#e7e7e7;
+    --danger:#ff3b3b;
+    --success:#16a34a;
+}
+
+body.dark{
+    --bg:#0f1117;
+    --card:#181b23;
+    --text:#fff;
+    --muted:#a8a8a8;
+    --border:#2b2f39;
 }
 
 body{
+    font-family:Arial,Helvetica,sans-serif;
     background:var(--bg);
     color:var(--text);
     transition:.25s;
 }
 
-body.dark{
-    --text:#eee;
-    --muted:#aaa;
-    --bg:#111;
-    --card:#1d1d1d;
-    --border:#333;
-}
-
-button{
-    cursor:pointer;
+button,
+input,
+select{
     font-family:inherit;
 }
 
-a{
-    text-decoration:none;
-    color:inherit;
-}
-
-/* ================= HEADER ================= */
+/* HEADER */
 
 header{
-    background:var(--card);
     position:sticky;
     top:0;
     z-index:1000;
-    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    background:var(--card);
+    border-bottom:1px solid var(--border);
 }
 
 .topbar{
-    min-height:70px;
-    padding:10px 5%;
+    max-width:1250px;
+    margin:auto;
+    padding:14px 20px;
     display:flex;
     align-items:center;
-    gap:24px;
+    gap:18px;
 }
 
 .logo{
-    font-size:30px;
+    font-size:28px;
     font-weight:900;
-    color:var(--purple);
-    letter-spacing:-1px;
+    color:var(--primary);
+    cursor:pointer;
 }
 
 .logo span{
-    color:var(--primary);
-}
-
-.search-wrap{
-    flex:1;
-    max-width:650px;
-    position:relative;
+    color:#ff4f9a;
 }
 
 .search{
-    height:44px;
-    width:100%;
-    display:flex;
-    align-items:center;
-    background:#f2f3f5;
-    border:1px solid var(--border);
-    border-radius:5px;
-    padding:0 14px;
+    flex:1;
+    position:relative;
 }
 
 .search input{
     width:100%;
-    border:0;
-    outline:0;
-    background:transparent;
-    padding:10px;
-    color:#333;
+    padding:13px 45px 13px 18px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:30px;
+    outline:none;
+    font-size:15px;
 }
 
 .search button{
-    border:0;
-    background:none;
-    font-size:18px;
-}
-
-.suggestions{
     position:absolute;
-    top:49px;
-    width:100%;
-    background:white;
-    color:#222;
-    border:1px solid #ddd;
-    border-radius:6px;
-    box-shadow:0 8px 20px #0002;
-    display:none;
-    overflow:hidden;
-}
-
-.suggestions div{
-    padding:12px 15px;
+    right:7px;
+    top:6px;
+    width:34px;
+    height:34px;
+    border:none;
+    border-radius:50%;
+    background:var(--primary);
+    color:#fff;
     cursor:pointer;
-    border-bottom:1px solid #eee;
-    font-size:13px;
 }
 
-.suggestions div:hover{
-    background:#f7f7f7;
-}
-
-.actions{
+.header-actions{
     display:flex;
-    gap:20px;
     align-items:center;
+    gap:8px;
 }
 
-.action{
-    font-size:12px;
-    text-align:center;
+.icon-btn{
     position:relative;
+    width:43px;
+    height:43px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:50%;
     cursor:pointer;
-}
-
-.action-icon{
-    font-size:22px;
+    font-size:19px;
 }
 
 .badge{
     position:absolute;
     top:-4px;
-    right:0;
-    width:18px;
-    height:18px;
-    background:var(--primary);
-    color:#fff;
-    border-radius:50%;
-    font-size:10px;
+    right:-3px;
+    background:#ff3b3b;
+    color:white;
+    min-width:19px;
+    height:19px;
+    border-radius:20px;
+    font-size:11px;
     display:flex;
     align-items:center;
     justify-content:center;
 }
 
-.nav{
-    height:45px;
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:35px;
-    overflow:auto;
-}
-
-.nav a{
-    font-size:13px;
-    font-weight:600;
-    white-space:nowrap;
-}
-
-.nav a:hover{
-    color:var(--primary);
-}
-
-/* ================= CATEGORY ================= */
-
-.categories{
+.user-btn{
+    border:1px solid var(--border);
     background:var(--card);
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:18px 5%;
-    overflow:auto;
-    border-bottom:1px solid var(--border);
-}
-
-.category{
-    min-width:75px;
-    text-align:center;
+    color:var(--text);
+    border-radius:25px;
+    padding:10px 15px;
     cursor:pointer;
 }
 
-.category img{
-    width:62px;
-    height:62px;
-    object-fit:cover;
-    border-radius:50%;
-    border:2px solid #eee;
-    transition:.2s;
+/* NAV */
+
+.nav{
+    max-width:1250px;
+    margin:auto;
+    padding:0 20px 12px;
+    display:flex;
+    gap:10px;
+    overflow:auto;
 }
 
-.category:hover img{
-    transform:scale(1.08);
-    border-color:var(--primary);
+.nav button{
+    white-space:nowrap;
+    border:none;
+    padding:9px 16px;
+    border-radius:20px;
+    background:var(--bg);
+    color:var(--text);
+    cursor:pointer;
 }
 
-.category p{
-    margin-top:7px;
-    font-size:12px;
-    font-weight:bold;
+.nav button.active,
+.nav button:hover{
+    background:var(--primary);
+    color:white;
 }
 
-/* ================= HERO ================= */
+/* HERO */
 
 .hero{
-    width:92%;
-    max-width:1450px;
-    height:380px;
-    margin:20px auto;
-    border-radius:12px;
+    max-width:1250px;
+    margin:25px auto;
+    padding:55px 35px;
+    border-radius:25px;
+    background:linear-gradient(120deg,#6c4cff,#b24cff,#ff4f9a);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
     overflow:hidden;
-    position:relative;
-    background:linear-gradient(115deg,#ff3f6c,#ff698b,#7c3aed);
-    color:#fff;
 }
 
-.hero-content{
-    width:55%;
-    padding:55px 7%;
-    position:relative;
-    z-index:2;
-}
-
-.hero-tag{
-    background:#ffffff28;
-    border:1px solid #ffffff40;
-    padding:8px 14px;
-    border-radius:20px;
-    font-size:12px;
+.hero-text{
+    max-width:600px;
 }
 
 .hero h1{
-    font-size:48px;
-    line-height:1.08;
-    margin:25px 0 12px;
+    font-size:clamp(35px,6vw,65px);
+    line-height:1;
+    margin-bottom:18px;
 }
 
 .hero p{
-    font-size:16px;
-    max-width:500px;
-    line-height:1.5;
+    font-size:18px;
+    opacity:.9;
     margin-bottom:25px;
 }
 
 .hero button{
-    border:0;
-    padding:14px 28px;
-    border-radius:5px;
+    padding:13px 24px;
+    border:none;
+    border-radius:25px;
     background:white;
-    color:var(--primary);
+    color:#6c4cff;
     font-weight:bold;
+    cursor:pointer;
 }
 
-.hero-image{
-    position:absolute;
-    right:0;
-    top:0;
-    width:52%;
-    height:100%;
+.hero-art{
+    font-size:150px;
 }
 
-.hero-image img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:.75;
-}
-
-/* ================= COMMON ================= */
+/* CONTAINER */
 
 .container{
-    width:92%;
-    max-width:1450px;
-    margin:30px auto;
+    max-width:1250px;
+    margin:auto;
+    padding:10px 20px 50px;
 }
 
-.section-head{
+.section-title{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:18px;
+    margin:30px 0 18px;
 }
 
-.section-head h2{
-    font-size:23px;
+.section-title h2{
+    font-size:27px;
 }
 
-.section-head button{
-    border:0;
+.section-title button{
+    border:none;
     background:none;
     color:var(--primary);
-    font-weight:bold;
+    cursor:pointer;
 }
 
-/* ================= FLASH ================= */
+/* CATEGORIES */
 
-.flash{
-    background:var(--card);
-    border-radius:9px;
-    padding:20px;
-}
-
-.flash-head{
-    display:flex;
-    align-items:center;
+.categories{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
     gap:14px;
-    margin-bottom:20px;
 }
 
-.flash-head h2{
-    color:var(--primary);
-}
-
-.timer{
-    background:#222;
-    color:white;
-    padding:7px 12px;
-    border-radius:4px;
-    font-weight:bold;
-}
-
-/* ================= TOOLBAR ================= */
-
-.toolbar{
+.category{
     background:var(--card);
-    padding:15px;
-    display:flex;
-    gap:12px;
-    align-items:center;
-    flex-wrap:wrap;
-    margin-bottom:18px;
-    border-radius:7px;
     border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.toolbar select,
-.toolbar input{
-    padding:9px 12px;
-    border:1px solid #ddd;
-    border-radius:5px;
-    outline:none;
-    background:var(--card);
-    color:var(--text);
+.category:hover{
+    transform:translateY(-4px);
+    border-color:var(--primary);
 }
 
-.price-range{
-    display:flex;
-    align-items:center;
-    gap:7px;
+.category-icon{
+    font-size:38px;
+    margin-bottom:8px;
 }
 
-/* ================= PRODUCTS ================= */
+/* PRODUCTS */
 
 .products{
     display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:15px;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
 }
 
 .product{
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:7px;
+    border-radius:18px;
     overflow:hidden;
     position:relative;
     transition:.25s;
 }
 
 .product:hover{
-    transform:translateY(-4px);
-    box-shadow:0 12px 30px #0001;
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
 }
 
 .product-img{
-    height:245px;
-    position:relative;
+    height:220px;
+    background:#f0f0f4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
     overflow:hidden;
-    background:#f3f3f3;
+}
+
+body.dark .product-img{
+    background:#222631;
 }
 
 .product-img img{
     width:100%;
     height:100%;
     object-fit:cover;
-    transition:.35s;
-}
-
-.product:hover .product-img img{
-    transform:scale(1.06);
-}
-
-.offer{
-    position:absolute;
-    top:9px;
-    left:9px;
-    background:var(--primary);
-    color:white;
-    padding:5px 8px;
-    font-size:10px;
-    font-weight:bold;
-    border-radius:3px;
-    z-index:2;
-}
-
-.wishlist{
-    position:absolute;
-    top:9px;
-    right:9px;
-    width:34px;
-    height:34px;
-    border:0;
-    background:white;
-    border-radius:50%;
-    font-size:18px;
-    box-shadow:0 2px 9px #0002;
-    z-index:2;
-}
-
-.quick{
-    position:absolute;
-    left:8px;
-    right:8px;
-    bottom:-45px;
-    background:white;
-    color:#333;
-    border:0;
-    padding:9px;
-    border-radius:4px;
-    font-weight:bold;
-    transition:.25s;
-}
-
-.product:hover .quick{
-    bottom:8px;
 }
 
 .product-info{
-    padding:12px;
-}
-
-.product-info h3{
-    font-size:14px;
-    margin-bottom:7px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-}
-
-.rating{
-    background:var(--green);
-    color:white;
-    padding:4px 7px;
-    border-radius:3px;
-    font-size:10px;
-}
-
-.price{
-    font-size:18px;
-    font-weight:bold;
-    margin-top:8px;
-}
-
-.old{
-    text-decoration:line-through;
-    color:#999;
-    font-size:11px;
-    margin-left:5px;
-}
-
-.off{
-    color:var(--green);
-    font-size:11px;
-    margin-left:5px;
-}
-
-.delivery{
-    font-size:11px;
-    color:var(--muted);
-    margin-top:7px;
-}
-
-.seller{
-    display:inline-block;
-    margin-top:7px;
-    color:var(--purple);
-    background:#eee8ff;
-    padding:3px 6px;
-    border-radius:3px;
-    font-size:9px;
-}
-
-.add{
-    width:100%;
-    margin-top:10px;
-    border:0;
-    background:var(--primary);
-    color:white;
-    padding:10px;
-    border-radius:4px;
-    font-weight:bold;
-}
-
-.add:hover{
-    background:#e62f5b;
-}
-
-/* ================= BANNERS ================= */
-
-.banner-grid{
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr;
-    gap:15px;
-}
-
-.banner{
-    height:215px;
-    position:relative;
-    overflow:hidden;
-    border-radius:8px;
-    color:white;
-    padding:28px;
-}
-
-.banner h2{
-    font-size:25px;
-    position:relative;
-    z-index:2;
-}
-
-.banner p{
-    margin-top:8px;
-    position:relative;
-    z-index:2;
-    font-size:13px;
-}
-
-.banner img{
-    position:absolute;
-    right:0;
-    bottom:0;
-    width:60%;
-    height:100%;
-    object-fit:cover;
-}
-
-.b1{background:#ff3f6c}
-.b2{background:#7c3aed}
-.b3{background:#00897b}
-
-/* ================= FEATURES ================= */
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-}
-
-.feature{
-    background:var(--card);
-    padding:25px;
-    border-radius:7px;
-    text-align:center;
-    border:1px solid var(--border);
-}
-
-.feature-icon{
-    font-size:34px;
-    margin-bottom:10px;
-}
-
-.feature h3{
-    font-size:15px;
-    margin-bottom:6px;
-}
-
-.feature p{
-    color:var(--muted);
-    font-size:12px;
-}
-
-/* ================= RECENT ================= */
-
-.recent{
-    display:flex;
-    gap:12px;
-    overflow:auto;
-}
-
-.recent-card{
-    min-width:160px;
-    background:var(--card);
-    padding:10px;
-    border-radius:7px;
-    border:1px solid var(--border);
-}
-
-.recent-card img{
-    width:100%;
-    height:150px;
-    object-fit:cover;
-    border-radius:5px;
-}
-
-.recent-card p{
-    font-size:12px;
-    margin-top:7px;
-}
-
-/* ================= FOOTER ================= */
-
-footer{
-    background:#202020;
-    color:white;
-    margin-top:50px;
-    padding:45px 7% 20px;
-}
-
-.footer-grid{
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr 1fr;
-    gap:40px;
-}
-
-.footer-logo{
-    font-size:28px;
-    font-weight:bold;
-    color:#ff6587;
-}
-
-footer h3{
-    color:#aaa;
-    font-size:13px;
-    margin-bottom:15px;
-}
-
-footer p{
-    color:#ddd;
-    font-size:12px;
-    margin:9px 0;
-}
-
-.copyright{
-    text-align:center;
-    color:#aaa;
-    border-top:1px solid #444;
-    padding-top:20px;
-    margin-top:30px;
-    font-size:12px;
-}
-
-/* ================= OVERLAY ================= */
-
-.overlay{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:#0008;
-    z-index:3000;
-}
-
-.overlay.show{
-    display:block;
-}
-
-/* ================= CART ================= */
-
-.cart{
-    position:absolute;
-    right:0;
-    top:0;
-    height:100%;
-    width:450px;
-    max-width:100%;
-    background:var(--card);
-    display:flex;
-    flex-direction:column;
-}
-
-.cart-head{
-    padding:20px;
-    display:flex;
-    justify-content:space-between;
-    border-bottom:1px solid var(--border);
-}
-
-.close{
-    border:0;
-    background:none;
-    font-size:27px;
-    color:var(--text);
-}
-
-.cart-list{
-    flex:1;
-    overflow:auto;
-    padding:10px 20px;
-}
-
-.cart-item{
-    display:flex;
-    gap:12px;
-    padding:15px 0;
-    border-bottom:1px solid var(--border);
-}
-
-.cart-item img{
-    width:70px;
-    height:80px;
-    object-fit:cover;
-    border-radius:5px;
-}
-
-.cart-info{
-    flex:1;
-}
-
-.cart-info h4{
-    font-size:13px;
-    margin-bottom:7px;
-}
-
-.qty{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    margin-top:8px;
-}
-
-.qty button{
-    width:26px;
-    height:26px;
-    border:1px solid #ddd;
-    background:var(--card);
-    color:var(--text);
-}
-
-.remove{
-    border:0;
-    background:none;
-    color:#e33;
-    font-size:11px;
-    margin-top:7px;
-}
-
-.cart-bottom{
-    padding:20px;
-    border-top:1px solid var(--border);
-}
-
-.row{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:12px;
-}
-
-.coupon{
-    display:flex;
-    gap:7px;
-    margin:12px 0;
-}
-
-.coupon input{
-    flex:1;
-    padding:10px;
-    border:1px solid #ddd;
-    border-radius:4px;
-}
-
-.coupon button{
-    background:#222;
-    color:#fff;
-    border:0;
-    padding:0 15px;
-    border-radius:4px;
-}
-
-.checkout{
-    width:100%;
-    background:var(--primary);
-    color:white;
-    border:0;
-    padding:14px;
-    border-radius:5px;
-    font-weight:bold;
-}
-
-/* ================= MODAL ================= */
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:4000;
-    background:#0008;
-    align-items:center;
-    justify-content:center;
     padding:15px;
 }
 
-.modal.show{
-    display:flex;
+.product-title{
+    font-weight:bold;
+    margin-bottom:6px;
 }
 
-.modal-box{
-    width:900px;
-    max-width:100%;
-    max-height:92vh;
-    overflow:auto;
+.rating{
+    color:#ff9f00;
+    font-size:14px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    margin:7px 0;
+}
+
+.old-price{
+    color:#999;
+    text-decoration:line-through;
+    font-size:13px;
+    margin-left:5px;
+}
+
+.discount{
+    color:var(--success);
+    font-size:13px;
+}
+
+.product-actions{
+    display:flex;
+    gap:8px;
+    margin-top:12px;
+}
+
+.add{
+    flex:1;
+    border:none;
+    border-radius:10px;
+    padding:11px;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.wish{
+    width:43px;
+    border:1px solid var(--border);
     background:var(--card);
     color:var(--text);
     border-radius:10px;
+    cursor:pointer;
+    font-size:19px;
+}
+
+.wish.active{
+    color:#ff365c;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--muted);
+}
+
+/* MODAL */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+    padding:20px;
+}
+
+.overlay.show{
+    display:flex;
+}
+
+.modal{
+    width:100%;
+    max-width:520px;
+    max-height:90vh;
+    overflow:auto;
+    background:var(--card);
+    color:var(--text);
+    border-radius:22px;
     padding:25px;
     position:relative;
 }
 
-.modal-close{
+.close{
     position:absolute;
-    right:17px;
-    top:10px;
-    border:0;
-    background:none;
+    top:15px;
+    right:15px;
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:var(--bg);
     color:var(--text);
-    font-size:27px;
+    cursor:pointer;
+    font-size:18px;
 }
 
-/* PRODUCT DETAILS */
-
-.details{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:30px;
-    padding-top:20px;
+.modal h2{
+    margin-bottom:18px;
 }
 
-.details-img{
-    height:450px;
-    width:100%;
-    object-fit:cover;
-    border-radius:8px;
-}
-
-.details h2{
-    font-size:28px;
-    margin:20px 0 10px;
-}
-
-.details-price{
-    font-size:28px;
-    font-weight:bold;
-    margin:18px 0;
-}
-
-.description{
-    color:var(--muted);
-    line-height:1.6;
-}
-
-.option-title{
-    font-size:13px;
-    font-weight:bold;
-    margin:18px 0 8px;
-}
-
-.options{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-}
-
-.option{
-    padding:8px 15px;
-    border:1px solid #ccc;
-    border-radius:4px;
-    background:var(--card);
-    color:var(--text);
-}
-
-.option.selected{
-    border:2px solid var(--primary);
-    color:var(--primary);
-}
-
-.detail-buttons{
-    display:flex;
-    gap:10px;
-    margin-top:20px;
-}
-
-.detail-buttons button{
-    flex:1;
-    padding:14px;
-    border-radius:5px;
-    font-weight:bold;
-}
-
-.add-detail{
-    border:1px solid var(--primary);
-    color:var(--primary);
-    background:var(--card);
-}
-
-.buy-detail{
-    border:0;
-    background:var(--primary);
-    color:white;
-}
-
-/* REVIEWS */
-
-.reviews{
-    margin-top:30px;
-    border-top:1px solid var(--border);
-    padding-top:20px;
-}
-
-.review{
-    padding:12px 0;
-    border-bottom:1px solid var(--border);
-}
-
-.review strong{
-    font-size:13px;
-}
-
-.review p{
-    color:var(--muted);
-    font-size:12px;
-    margin-top:5px;
-}
-
-/* ================= LOGIN ================= */
-
-.login{
-    max-width:400px;
-}
-
-.login h2{
-    text-align:center;
-    margin:15px 0 25px;
-}
-
-.login input{
-    width:100%;
-    padding:13px;
-    border:1px solid #ddd;
-    border-radius:5px;
-    margin-bottom:12px;
-    outline:none;
-    background:var(--card);
-    color:var(--text);
-}
-
-.login-main{
-    width:100%;
-    border:0;
-    background:var(--primary);
-    color:white;
-    padding:13px;
-    border-radius:5px;
-    font-weight:bold;
-}
-
-/* ================= CHECKOUT ================= */
-
-.checkout-box{
-    max-width:650px;
-}
-
-.checkout-box h2{
-    margin:10px 0 20px;
-}
+/* FORMS */
 
 .form-group{
     margin-bottom:15px;
@@ -1001,216 +443,312 @@ footer p{
 
 .form-group label{
     display:block;
-    font-size:12px;
     margin-bottom:6px;
-    font-weight:bold;
+    font-size:14px;
 }
 
 .form-group input,
-.form-group textarea{
+.form-group select{
     width:100%;
-    padding:12px;
-    border:1px solid #ddd;
-    border-radius:5px;
-    outline:none;
-    resize:none;
-    background:var(--card);
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--bg);
     color:var(--text);
+    outline:none;
 }
 
-.payment{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:8px;
-}
-
-.payment-option{
-    border:1px solid #ddd;
-    padding:13px 5px;
-    text-align:center;
-    border-radius:5px;
-    font-size:12px;
-}
-
-.payment-option.selected{
-    border:2px solid var(--primary);
-    color:var(--primary);
-}
-
-.place-order{
+.form-btn{
     width:100%;
-    border:0;
+    padding:13px;
+    border:none;
     background:var(--primary);
     color:white;
-    padding:14px;
-    margin-top:20px;
-    border-radius:5px;
+    border-radius:11px;
+    cursor:pointer;
     font-weight:bold;
 }
 
-/* ================= TOAST ================= */
+.switch{
+    text-align:center;
+    margin-top:15px;
+    color:var(--muted);
+}
+
+.switch span{
+    color:var(--primary);
+    cursor:pointer;
+}
+
+/* CART */
+
+.cart-item{
+    display:flex;
+    gap:12px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-img{
+    width:75px;
+    height:75px;
+    border-radius:10px;
+    object-fit:cover;
+    background:#eee;
+}
+
+.cart-details{
+    flex:1;
+}
+
+.qty{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
+}
+
+.qty button{
+    width:28px;
+    height:28px;
+    border:none;
+    background:var(--bg);
+    color:var(--text);
+    border-radius:7px;
+    cursor:pointer;
+}
+
+.remove{
+    color:#ff3b3b;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+/* TOTAL */
+
+.total{
+    margin-top:18px;
+    padding-top:15px;
+    border-top:1px solid var(--border);
+}
+
+.total-row{
+    display:flex;
+    justify-content:space-between;
+    margin:7px 0;
+}
+
+.total-row.final{
+    font-size:21px;
+    font-weight:bold;
+}
+
+/* PROFILE */
+
+.profile-head{
+    text-align:center;
+    padding:15px;
+}
+
+.avatar{
+    width:85px;
+    height:85px;
+    background:linear-gradient(135deg,#6c4cff,#ff4f9a);
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    font-weight:bold;
+    margin:0 auto 12px;
+}
+
+.profile-menu{
+    display:grid;
+    gap:10px;
+}
+
+.profile-menu button{
+    width:100%;
+    padding:14px;
+    text-align:left;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:11px;
+    cursor:pointer;
+}
+
+/* PRODUCT DETAIL */
+
+.detail{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.detail-img{
+    height:380px;
+    border-radius:18px;
+    overflow:hidden;
+    background:#eee;
+}
+
+.detail-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.detail-price{
+    font-size:30px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.detail-desc{
+    color:var(--muted);
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.big-add{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* TOAST */
 
 .toast{
     position:fixed;
-    right:20px;
-    bottom:20px;
-    background:#222;
-    color:white;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:#171717;
+    color:#fff;
     padding:13px 20px;
-    border-radius:5px;
-    z-index:6000;
-    opacity:0;
-    transform:translateY(80px);
+    border-radius:25px;
+    z-index:5000;
     transition:.3s;
 }
 
 .toast.show{
-    opacity:1;
-    transform:translateY(0);
+    transform:translateX(-50%) translateY(0);
 }
 
-/* ================= MOBILE NAV ================= */
+/* FOOTER */
 
-.mobile-nav{
-    display:none;
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
+footer{
     background:var(--card);
     border-top:1px solid var(--border);
-    z-index:2000;
-    height:62px;
-    justify-content:space-around;
-    align-items:center;
-}
-
-.mobile-nav div{
-    font-size:11px;
+    padding:35px 20px;
     text-align:center;
+    color:var(--muted);
 }
 
-.mobile-nav span{
-    display:block;
-    font-size:21px;
-}
+/* MOBILE */
 
-/* ================= MOBILE ================= */
-
-@media(max-width:1100px){
+@media(max-width:950px){
 
     .products{
         grid-template-columns:repeat(3,1fr);
     }
 
-    .banner-grid{
-        grid-template-columns:1fr 1fr;
+    .categories{
+        grid-template-columns:repeat(3,1fr);
     }
 
-    .banner:first-child{
-        grid-column:span 2;
+    .hero-art{
+        font-size:100px;
     }
 }
 
 @media(max-width:700px){
 
-    body{
-        padding-bottom:62px;
-    }
-
     .topbar{
-        padding:12px 15px;
         flex-wrap:wrap;
-        gap:12px;
     }
 
     .logo{
-        font-size:25px;
+        order:1;
     }
 
-    .search-wrap{
+    .header-actions{
+        order:2;
+    }
+
+    .search{
         order:3;
         flex-basis:100%;
     }
 
-    .actions{
-        margin-left:auto;
-        gap:12px;
-    }
-
-    .actions .action:nth-child(2){
-        display:none;
-    }
-
-    .nav{
-        justify-content:flex-start;
-        padding:0 15px;
-        gap:25px;
+    .products{
+        grid-template-columns:repeat(2,1fr);
     }
 
     .categories{
-        justify-content:flex-start;
-        gap:20px;
+        grid-template-columns:repeat(3,1fr);
     }
 
     .hero{
-        height:410px;
-    }
-
-    .hero-content{
-        width:100%;
         padding:35px 25px;
-        text-align:center;
     }
 
-    .hero h1{
-        font-size:36px;
+    .hero-art{
+        display:none;
     }
 
-    .hero-image{
-        width:100%;
-        opacity:.2;
+    .detail{
+        grid-template-columns:1fr;
     }
+}
+
+@media(max-width:450px){
 
     .products{
-        grid-template-columns:repeat(2,1fr);
-        gap:8px;
+        grid-template-columns:1fr 1fr;
+        gap:10px;
     }
 
     .product-img{
-        height:190px;
+        height:170px;
     }
 
-    .banner-grid{
-        grid-template-columns:1fr;
+    .product-info{
+        padding:11px;
     }
 
-    .banner:first-child{
-        grid-column:auto;
+    .product-title{
+        font-size:14px;
     }
 
-    .features{
-        grid-template-columns:1fr 1fr;
+    .price{
+        font-size:17px;
     }
 
-    .footer-grid{
-        grid-template-columns:1fr 1fr;
+    .categories{
+        gap:8px;
     }
 
-    .details{
-        grid-template-columns:1fr;
+    .category{
+        padding:13px 5px;
     }
 
-    .details-img{
-        height:300px;
+    .category-icon{
+        font-size:28px;
     }
 
-    .mobile-nav{
-        display:flex;
-    }
-
-    .payment{
-        grid-template-columns:1fr 1fr 1fr;
+    .user-btn{
+        display:none;
     }
 }
 </style>
@@ -1218,2032 +756,1725 @@ footer p{
 
 <body>
 
-<!-- ================= HEADER ================= -->
+<!-- HEADER -->
 
 <header>
 
 <div class="topbar">
 
-<div class="logo">
+<div class="logo" onclick="goHome()">
 SHOP<span>ZO</span>
 </div>
 
-<div class="search-wrap">
-
 <div class="search">
-
-<span>🔍</span>
 
 <input
 id="searchInput"
-placeholder="Search products, brands and more..."
+type="text"
+placeholder="Search products..."
 oninput="searchProducts()"
-onfocus="showSuggestions()">
+>
 
-<button onclick="searchProducts()">⌕</button>
-
-</div>
-
-<div class="suggestions" id="suggestions"></div>
+<button onclick="searchProducts()">🔍</button>
 
 </div>
 
-<div class="actions">
+<div class="header-actions">
 
-<div class="action" onclick="openLogin()">
-<div class="action-icon">👤</div>
-Login
-</div>
+<button class="icon-btn" onclick="openWishlist()">
+❤️
+<span class="badge" id="wishCount">0</span>
+</button>
 
-<div class="action" onclick="showToast('❤️ Wishlist opened')">
-<div class="action-icon">♡</div>
-Wishlist
-</div>
-
-<div class="action" onclick="openCart()">
-
-<div class="action-icon">
+<button class="icon-btn" onclick="openCart()">
 🛒
 <span class="badge" id="cartCount">0</span>
-</div>
+</button>
 
-Cart
+<button class="icon-btn" onclick="toggleDark()">
+🌙
+</button>
 
-</div>
-
-<div class="action" onclick="toggleDark()">
-<div class="action-icon">🌙</div>
-Theme
-</div>
-
-</div>
+<button class="user-btn" onclick="openAccount()">
+👤 <span id="userButtonText">Login</span>
+</button>
 
 </div>
+
+</div>
+
 
 <div class="nav">
 
-<a href="#">Home</a>
-<a href="#flash">Flash Sale</a>
-<a href="#productsSection">Products</a>
-<a href="#features">Services</a>
-<a href="#footer">Help</a>
+<button class="active" onclick="filterCategory('All',this)">
+All
+</button>
+
+<button onclick="filterCategory('Fashion',this)">
+👕 Fashion
+</button>
+
+<button onclick="filterCategory('Electronics',this)">
+📱 Electronics
+</button>
+
+<button onclick="filterCategory('Shoes',this)">
+👟 Shoes
+</button>
+
+<button onclick="filterCategory('Beauty',this)">
+💄 Beauty
+</button>
+
+<button onclick="filterCategory('Home',this)">
+🏠 Home
+</button>
+
+<button onclick="filterCategory('Grocery',this)">
+🛒 Grocery
+</button>
 
 </div>
 
 </header>
 
 
-<!-- ================= CATEGORIES ================= -->
-
-<div class="categories">
-
-<div class="category" onclick="filterProducts('all')">
-<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200">
-<p>All</p>
-</div>
-
-<div class="category" onclick="filterProducts('fashion')">
-<img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=200">
-<p>Fashion</p>
-</div>
-
-<div class="category" onclick="filterProducts('electronics')">
-<img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=200">
-<p>Electronics</p>
-</div>
-
-<div class="category" onclick="filterProducts('beauty')">
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=200">
-<p>Beauty</p>
-</div>
-
-<div class="category" onclick="filterProducts('shoes')">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200">
-<p>Footwear</p>
-</div>
-
-<div class="category" onclick="filterProducts('home')">
-<img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=200">
-<p>Home</p>
-</div>
-
-<div class="category" onclick="filterProducts('beauty')">
-<img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=200">
-<p>Women</p>
-</div>
-
-</div>
-
-
-<!-- ================= HERO ================= -->
+<!-- HERO -->
 
 <section class="hero">
 
-<div class="hero-content">
-
-<span class="hero-tag">
-🔥 SHOPZO FESTIVAL SALE
-</span>
+<div class="hero-text">
 
 <h1>
-Big Style.<br>
-Small Prices.
+Shop Smart.<br>
+Live Better.
 </h1>
 
 <p>
-Discover trending fashion, electronics, beauty and everyday essentials with amazing offers.
+Discover amazing products at great prices.
 </p>
 
-<button onclick="scrollProducts()">
-SHOP NOW →
+<button onclick="document.getElementById('productsSection').scrollIntoView()">
+Shop Now →
 </button>
 
 </div>
 
-<div class="hero-image">
-
-<img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=1200">
-
+<div class="hero-art">
+🛍️
 </div>
 
 </section>
 
 
-<!-- ================= FLASH SALE ================= -->
+<!-- MAIN -->
 
-<section class="container" id="flash">
+<main class="container">
 
-<div class="flash">
+<!-- CATEGORIES -->
 
-<div class="flash-head">
+<div class="section-title">
 
-<h2>⚡ Flash Sale</h2>
+<h2>
+Shop by Category
+</h2>
 
-<span>Ends in</span>
+</div>
 
-<div class="timer" id="timer">
-05:00:00
+<div class="categories">
+
+<div class="category" onclick="filterCategory('Fashion')">
+<div class="category-icon">👕</div>
+Fashion
+</div>
+
+<div class="category" onclick="filterCategory('Electronics')">
+<div class="category-icon">📱</div>
+Electronics
+</div>
+
+<div class="category" onclick="filterCategory('Shoes')">
+<div class="category-icon">👟</div>
+Shoes
+</div>
+
+<div class="category" onclick="filterCategory('Beauty')">
+<div class="category-icon">💄</div>
+Beauty
+</div>
+
+<div class="category" onclick="filterCategory('Home')">
+<div class="category-icon">🏠</div>
+Home
+</div>
+
+<div class="category" onclick="filterCategory('Grocery')">
+<div class="category-icon">🛒</div>
+Grocery
 </div>
 
 </div>
 
-<div class="products">
 
-<div class="product">
-<div class="product-img">
+<!-- PRODUCTS -->
 
-<span class="offer">50% OFF</span>
+<div class="section-title" id="productsSection">
 
-<button class="wishlist" onclick="heart(this)">♡</button>
+<h2>
+Latest Products
+</h2>
 
-<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Women Premium Dress</h3>
-
-<span class="rating">4.5 ★</span>
-
-<div class="price">
-₹899
-<span class="old">₹1,799</span>
-<span class="off">50% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<button class="add"
-onclick="addCart('Women Premium Dress',899,'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-<div class="product">
-<div class="product-img">
-
-<span class="offer">45% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Premium Running Shoes</h3>
-
-<span class="rating">4.6 ★</span>
-
-<div class="price">
-₹1,499
-<span class="old">₹2,799</span>
-<span class="off">46% off</span>
-</div>
-
-<div class="delivery">Free Delivery • Tomorrow</div>
-
-<button class="add"
-onclick="addCart('Premium Running Shoes',1499,'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-<div class="product">
-<div class="product-img">
-
-<span class="offer">40% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Wireless Headphones</h3>
-
-<span class="rating">4.4 ★</span>
-
-<div class="price">
-₹1,299
-<span class="old">₹2,199</span>
-<span class="off">40% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<button class="add"
-onclick="addCart('Wireless Headphones',1299,'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= PRODUCTS ================= -->
-
-<section class="container" id="productsSection">
-
-<div class="section-head">
-
-<h2>🛍️ Popular Products</h2>
-
-<button onclick="filterProducts('all')">
-View All →
+<button onclick="filterCategory('All')">
+View All
 </button>
 
 </div>
 
+<div class="products" id="productGrid"></div>
 
-<div class="toolbar">
+</main>
 
-<strong>Filters:</strong>
 
-<select id="categoryFilter" onchange="applyFilters()">
-<option value="all">All Categories</option>
-<option value="fashion">Fashion</option>
-<option value="electronics">Electronics</option>
-<option value="beauty">Beauty</option>
-<option value="shoes">Footwear</option>
-<option value="home">Home</option>
-</select>
+<!-- FOOTER -->
 
-<select id="sortFilter" onchange="sortProducts()">
-<option value="default">Sort By</option>
-<option value="low">Price: Low to High</option>
-<option value="high">Price: High to Low</option>
-<option value="rating">Top Rated</option>
-</select>
+<footer>
 
-<div class="price-range">
+<h2 style="color:var(--primary);margin-bottom:8px;">
+SHOPZO
+</h2>
 
-<input
-type="number"
-id="maxPrice"
-placeholder="Max ₹"
-oninput="applyFilters()"
-style="width:100px">
+<p>
+Your simple online shopping destination.
+</p>
 
-</div>
-
-</div>
-
-
-<div class="products" id="productGrid">
-
-
-<!-- PRODUCT 1 -->
-
-<div class="product"
-data-category="electronics"
-data-name="Smartphone 5G"
-data-price="19999"
-data-rating="4.5">
-
-<div class="product-img">
-
-<span class="offer">33% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Smartphone 5G Pro',
-19999,
-29999,
-'4.5',
-'electronics',
-'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900',
-'Powerful 5G smartphone with premium display, fast processor and long battery life.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Smartphone 5G Pro</h3>
-
-<span class="rating">4.5 ★</span>
-
-<div class="price">
-₹19,999
-<span class="old">₹29,999</span>
-<span class="off">33% off</span>
-</div>
-
-<div class="delivery">Free Delivery • Tomorrow</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Smartphone 5G Pro',19999,'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 2 -->
-
-<div class="product"
-data-category="fashion"
-data-name="Premium Cotton T Shirt"
-data-price="499"
-data-rating="4.4">
-
-<div class="product-img">
-
-<span class="offer">50% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Premium Cotton T-Shirt',
-499,
-999,
-'4.4',
-'fashion',
-'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900',
-'Premium cotton T-shirt designed for comfortable everyday fashion.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Premium Cotton T-Shirt</h3>
-
-<span class="rating">4.4 ★</span>
-
-<div class="price">
-₹499
-<span class="old">₹999</span>
-<span class="off">50% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Premium Cotton T-Shirt',499,'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 3 -->
-
-<div class="product"
-data-category="shoes"
-data-name="Running Shoes"
-data-price="1499"
-data-rating="4.6">
-
-<div class="product-img">
-
-<span class="offer">46% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Premium Running Shoes',
-1499,
-2799,
-'4.6',
-'shoes',
-'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900',
-'Lightweight running shoes with comfortable cushioning and modern design.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Premium Running Shoes</h3>
-
-<span class="rating">4.6 ★</span>
-
-<div class="price">
-₹1,499
-<span class="old">₹2,799</span>
-<span class="off">46% off</span>
-</div>
-
-<div class="delivery">Free Delivery • Tomorrow</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Premium Running Shoes',1499,'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 4 -->
-
-<div class="product"
-data-category="beauty"
-data-name="Beauty Makeup Kit"
-data-price="799"
-data-rating="4.3">
-
-<div class="product-img">
-
-<span class="offer">55% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Beauty Makeup Kit',
-799,
-1799,
-'4.3',
-'beauty',
-'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=900',
-'Complete makeup kit for your daily beauty routine.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Beauty Makeup Kit</h3>
-
-<span class="rating">4.3 ★</span>
-
-<div class="price">
-₹799
-<span class="old">₹1,799</span>
-<span class="off">55% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 3 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Beauty Makeup Kit',799,'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 5 -->
-
-<div class="product"
-data-category="home"
-data-name="LED Table Lamp"
-data-price="899"
-data-rating="4.2">
-
-<div class="product-img">
-
-<span class="offer">35% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Modern LED Table Lamp',
-899,
-1399,
-'4.2',
-'home',
-'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900',
-'Modern decorative LED lamp for bedroom, study and office.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Modern LED Table Lamp</h3>
-
-<span class="rating">4.2 ★</span>
-
-<div class="price">
-₹899
-<span class="old">₹1,399</span>
-<span class="off">35% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Modern LED Table Lamp',899,'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 6 -->
-
-<div class="product"
-data-category="electronics"
-data-name="Smart Watch"
-data-price="1499"
-data-rating="4.4">
-
-<div class="product-img">
-
-<span class="offer">42% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Smart Watch Series 8',
-1499,
-2599,
-'4.4',
-'electronics',
-'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900',
-'Smart watch with fitness tracking, notifications and stylish display.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Smart Watch Series 8</h3>
-
-<span class="rating">4.4 ★</span>
-
-<div class="price">
-₹1,499
-<span class="old">₹2,599</span>
-<span class="off">42% off</span>
-</div>
-
-<div class="delivery">Free Delivery • Tomorrow</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Smart Watch Series 8',1499,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 7 -->
-
-<div class="product"
-data-category="fashion"
-data-name="Women Stylish Dress"
-data-price="899"
-data-rating="4.5">
-
-<div class="product-img">
-
-<span class="offer">47% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Women Stylish Dress',
-899,
-1699,
-'4.5',
-'fashion',
-'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=900',
-'Stylish women dress made with comfortable premium fabric.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Women Stylish Dress</h3>
-
-<span class="rating">4.5 ★</span>
-
-<div class="price">
-₹899
-<span class="old">₹1,699</span>
-<span class="off">47% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Women Stylish Dress',899,'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 8 -->
-
-<div class="product"
-data-category="electronics"
-data-name="Bluetooth Speaker"
-data-price="999"
-data-rating="4.1">
-
-<div class="product-img">
-
-<span class="offer">38% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Bluetooth Speaker',
-999,
-1599,
-'4.1',
-'electronics',
-'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900',
-'Portable Bluetooth speaker with powerful sound and deep bass.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Portable Bluetooth Speaker</h3>
-
-<span class="rating">4.1 ★</span>
-
-<div class="price">
-₹999
-<span class="old">₹1,599</span>
-<span class="off">38% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 2 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Bluetooth Speaker',999,'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 9 -->
-
-<div class="product"
-data-category="home"
-data-name="Modern Chair"
-data-price="2499"
-data-rating="4.3">
-
-<div class="product-img">
-
-<span class="offer">30% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Modern Home Chair',
-2499,
-3599,
-'4.3',
-'home',
-'https://images.unsplash.com/photo-1503602642458-232111445657?w=900',
-'Comfortable modern chair suitable for home and office.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Modern Home Chair</h3>
-
-<span class="rating">4.3 ★</span>
-
-<div class="price">
-₹2,499
-<span class="old">₹3,599</span>
-<span class="off">30% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 4 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Modern Home Chair',2499,'https://images.unsplash.com/photo-1503602642458-232111445657?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-
-<!-- PRODUCT 10 -->
-
-<div class="product"
-data-category="fashion"
-data-name="Denim Jacket"
-data-price="1299"
-data-rating="4.5">
-
-<div class="product-img">
-
-<span class="offer">44% OFF</span>
-
-<button class="wishlist" onclick="heart(this)">♡</button>
-
-<button class="quick"
-onclick="details(
-'Classic Denim Jacket',
-1299,
-2299,
-'4.5',
-'fashion',
-'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900',
-'Classic denim jacket with premium finish and comfortable fit.'
-)">
-Quick View
-</button>
-
-<img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700">
-
-</div>
-
-<div class="product-info">
-
-<h3>Classic Denim Jacket</h3>
-
-<span class="rating">4.5 ★</span>
-
-<div class="price">
-₹1,299
-<span class="old">₹2,299</span>
-<span class="off">44% off</span>
-</div>
-
-<div class="delivery">Free Delivery • 3 Days</div>
-
-<span class="seller">✓ Trusted Seller</span>
-
-<button class="add"
-onclick="addCart('Classic Denim Jacket',1299,'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300')">
-Add to Cart
-</button>
-
-</div>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= BANNERS ================= -->
-
-<section class="container">
-
-<div class="banner-grid">
-
-<div class="banner b1">
-<h2>Fashion Fiesta</h2>
-<p>Trending styles at amazing prices.</p>
-<img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600">
-</div>
-
-<div class="banner b2">
-<h2>Beauty</h2>
-<p>Glow everyday.</p>
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600">
-</div>
-
-<div class="banner b3">
-<h2>Home</h2>
-<p>Beautiful living.</p>
-<img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600">
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= FEATURES ================= -->
-
-<section class="container" id="features">
-
-<div class="section-head">
-<h2>Why Shop With SHOPZO?</h2>
-</div>
-
-<div class="features">
-
-<div class="feature">
-<div class="feature-icon">🚚</div>
-<h3>Fast Delivery</h3>
-<p>Quick and reliable delivery.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">🔒</div>
-<h3>Secure Payments</h3>
-<p>Your payments are protected.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">↩️</div>
-<h3>Easy Returns</h3>
-<p>Simple return experience.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">💰</div>
-<h3>Best Prices</h3>
-<p>Great products at great prices.</p>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ================= RECENT ================= -->
-
-<section class="container">
-
-<div class="section-head">
-<h2>Recently Viewed</h2>
-</div>
-
-<div class="recent" id="recent"></div>
-
-</section>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer id="footer">
-
-<div class="footer-grid">
-
-<div>
-<div class="footer-logo">SHOPZO</div>
-<p>Your everyday online shopping destination.</p>
-<p>Fashion • Electronics • Beauty • Home</p>
-</div>
-
-<div>
-<h3>SHOPZO</h3>
-<p>About Us</p>
-<p>Careers</p>
-<p>Sell on SHOPZO</p>
-<p>Contact</p>
-</div>
-
-<div>
-<h3>HELP</h3>
-<p>Payments</p>
-<p>Shipping</p>
-<p>Returns</p>
-<p>Order Tracking</p>
-</div>
-
-<div>
-<h3>POLICY</h3>
-<p>Privacy</p>
-<p>Terms</p>
-<p>Security</p>
-<p>Sitemap</p>
-</div>
-
-</div>
-
-<div class="copyright">
-© 2026 SHOPZO. All Rights Reserved.
-</div>
+<p style="margin-top:15px;">
+© <span id="year"></span> SHOPZO. All Rights Reserved.
+</p>
 
 </footer>
 
 
-<!-- ================= CART ================= -->
+<!-- ACCOUNT MODAL -->
+
+<div class="overlay" id="accountOverlay">
+
+<div class="modal">
+
+<button class="close" onclick="closeModal('accountOverlay')">
+×
+</button>
+
+<div id="accountContent"></div>
+
+</div>
+
+</div>
+
+
+<!-- CART MODAL -->
 
 <div class="overlay" id="cartOverlay">
 
-<div class="cart">
+<div class="modal">
 
-<div class="cart-head">
+<button class="close" onclick="closeModal('cartOverlay')">
+×
+</button>
+
 <h2>🛒 My Cart</h2>
-<button class="close" onclick="closeCart()">×</button>
+
+<div id="cartContent"></div>
+
 </div>
 
-<div class="cart-list" id="cartList"></div>
+</div>
 
-<div class="cart-bottom">
 
-<div class="coupon">
+<!-- WISHLIST MODAL -->
 
-<input id="couponInput" placeholder="Enter coupon code">
+<div class="overlay" id="wishOverlay">
 
-<button onclick="applyCoupon()">
-Apply
+<div class="modal">
+
+<button class="close" onclick="closeModal('wishOverlay')">
+×
 </button>
 
+<h2>❤️ My Wishlist</h2>
+
+<div id="wishContent"></div>
+
 </div>
 
-<div class="row">
-<span>Subtotal</span>
-<strong id="subtotal">₹0</strong>
 </div>
 
-<div class="row">
-<span>Discount</span>
-<strong id="discount">₹0</strong>
-</div>
 
-<div class="row">
-<span>Delivery</span>
-<strong>FREE</strong>
-</div>
+<!-- PRODUCT DETAIL MODAL -->
 
-<div class="row">
-<strong>Total</strong>
-<strong id="cartTotal">₹0</strong>
-</div>
+<div class="overlay" id="detailOverlay">
 
-<button class="checkout" onclick="openCheckout()">
-Proceed to Checkout →
+<div class="modal">
+
+<button class="close" onclick="closeModal('detailOverlay')">
+×
 </button>
 
-</div>
+<div id="detailContent"></div>
 
 </div>
 
 </div>
 
 
-<!-- ================= PRODUCT DETAILS ================= -->
+<!-- CHECKOUT MODAL -->
 
-<div class="modal" id="detailsModal">
+<div class="overlay" id="checkoutOverlay">
 
-<div class="modal-box">
+<div class="modal">
 
-<button class="modal-close" onclick="closeDetails()">×</button>
-
-<div class="details">
-
-<div>
-
-<img class="details-img" id="detailsImage">
-
-</div>
-
-<div>
-
-<span class="rating" id="detailsRating">
-4.5 ★
-</span>
-
-<h2 id="detailsName"></h2>
-
-<div class="details-price" id="detailsPrice"></div>
-
-<p class="description" id="detailsDescription"></p>
-
-
-<div class="option-title">
-Select Size
-</div>
-
-<div class="options" id="sizes">
-
-<button class="option" onclick="selectOption(this)">S</button>
-<button class="option selected" onclick="selectOption(this)">M</button>
-<button class="option" onclick="selectOption(this)">L</button>
-<button class="option" onclick="selectOption(this)">XL</button>
-
-</div>
-
-
-<div class="option-title">
-Select Color
-</div>
-
-<div class="options">
-
-<button class="option selected" onclick="selectOption(this)">Black</button>
-<button class="option" onclick="selectOption(this)">Blue</button>
-<button class="option" onclick="selectOption(this)">White</button>
-
-</div>
-
-
-<div class="detail-buttons">
-
-<button class="add-detail" onclick="detailAdd()">
-Add to Cart
+<button class="close" onclick="closeModal('checkoutOverlay')">
+×
 </button>
-
-<button class="buy-detail" onclick="detailBuy()">
-Buy Now
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="reviews">
-
-<h3>⭐ Customer Reviews</h3>
-
-<div class="review">
-<strong>Rahul ⭐⭐⭐⭐⭐</strong>
-<p>Very good product and quality is excellent.</p>
-</div>
-
-<div class="review">
-<strong>Priya ⭐⭐⭐⭐</strong>
-<p>Product looks exactly like the pictures.</p>
-</div>
-
-<div class="review">
-<strong>Aman ⭐⭐⭐⭐⭐</strong>
-<p>Fast delivery and nice packaging.</p>
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- ================= LOGIN ================= -->
-
-<div class="modal" id="loginModal">
-
-<div class="modal-box login">
-
-<button class="modal-close" onclick="closeLogin()">×</button>
-
-<h2>Welcome to SHOPZO 👋</h2>
-
-<input placeholder="Enter Mobile Number">
-
-<input type="password" placeholder="Enter Password">
-
-<button class="login-main" onclick="login()">
-Login
-</button>
-
-<p style="text-align:center;color:#777;font-size:12px;margin-top:15px">
-New to SHOPZO? Create an account
-</p>
-
-</div>
-
-</div>
-
-
-<!-- ================= CHECKOUT ================= -->
-
-<div class="modal" id="checkoutModal">
-
-<div class="modal-box checkout-box">
-
-<button class="modal-close" onclick="closeCheckout()">×</button>
 
 <h2>📦 Checkout</h2>
 
+<form onsubmit="placeOrder(event)">
+
 <div class="form-group">
 <label>Full Name</label>
-<input id="customerName" placeholder="Enter your name">
+<input id="checkoutName" required>
 </div>
 
 <div class="form-group">
-<label>Mobile Number</label>
-<input placeholder="Enter mobile number">
+<label>Phone Number</label>
+<input type="tel" id="checkoutPhone" required>
 </div>
 
 <div class="form-group">
 <label>Delivery Address</label>
-<textarea rows="3" placeholder="House no, street, city, state"></textarea>
+<input id="checkoutAddress" required>
 </div>
 
 <div class="form-group">
 <label>Payment Method</label>
 
-<div class="payment">
-
-<div class="payment-option selected"
-onclick="selectPayment(this)">
-💵 COD
-</div>
-
-<div class="payment-option"
-onclick="selectPayment(this)">
-💳 Card
-</div>
-
-<div class="payment-option"
-onclick="selectPayment(this)">
-📱 UPI
-</div>
+<select id="payment">
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Card</option>
+</select>
 
 </div>
 
-</div>
-
-<button class="place-order" onclick="placeOrder()">
+<button class="form-btn">
 Place Order
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* ======================================
+   PRODUCTS
+====================================== */
+
+const products = [
+
+{
+id:1,
+name:"Premium Casual T-Shirt",
+category:"Fashion",
+price:499,
+old:799,
+rating:4.5,
+image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
+description:"Comfortable premium casual t-shirt for everyday wear."
+},
+
+{
+id:2,
+name:"Wireless Bluetooth Earbuds",
+category:"Electronics",
+price:999,
+old:1499,
+rating:4.4,
+image:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+description:"Wireless earbuds with clear sound and compact design."
+},
+
+{
+id:3,
+name:"Running Sports Shoes",
+category:"Shoes",
+price:1299,
+old:1999,
+rating:4.6,
+image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80",
+description:"Lightweight running shoes designed for comfort."
+},
+
+{
+id:4,
+name:"Smart Watch",
+category:"Electronics",
+price:1599,
+old:2499,
+rating:4.3,
+image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80",
+description:"Modern smartwatch with stylish design."
+},
+
+{
+id:5,
+name:"Women's Handbag",
+category:"Fashion",
+price:799,
+old:1299,
+rating:4.5,
+image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80",
+description:"Stylish handbag for daily use and special occasions."
+},
+
+{
+id:6,
+name:"Face Care Kit",
+category:"Beauty",
+price:699,
+old:999,
+rating:4.2,
+image:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=600&q=80",
+description:"Daily skincare essentials in one convenient kit."
+},
+
+{
+id:7,
+name:"Modern Table Lamp",
+category:"Home",
+price:599,
+old:899,
+rating:4.1,
+image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80",
+description:"Beautiful modern lamp for your room."
+},
+
+{
+id:8,
+name:"Kitchen Storage Set",
+category:"Home",
+price:449,
+old:699,
+rating:4.4,
+image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80",
+description:"Useful kitchen storage containers."
+},
+
+{
+id:9,
+name:"Fresh Grocery Pack",
+category:"Grocery",
+price:299,
+old:399,
+rating:4.3,
+image:"https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80",
+description:"Fresh everyday grocery essentials."
+},
+
+{
+id:10,
+name:"Denim Jacket",
+category:"Fashion",
+price:1199,
+old:1799,
+rating:4.7,
+image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80",
+description:"Classic denim jacket with modern styling."
+},
+
+{
+id:11,
+name:"Gaming Headphones",
+category:"Electronics",
+price:1499,
+old:2299,
+rating:4.6,
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+description:"Immersive gaming headphones with powerful audio."
+},
+
+{
+id:12,
+name:"Casual Sneakers",
+category:"Shoes",
+price:1099,
+old:1699,
+rating:4.5,
+image:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80",
+description:"Trendy casual sneakers for everyday style."
+}
+
+];
+
+
+/* ======================================
+   DATA
+====================================== */
+
+let cart =
+JSON.parse(localStorage.getItem("shopzo_cart")) || [];
+
+let wishlist =
+JSON.parse(localStorage.getItem("shopzo_wishlist")) || [];
+
+let users =
+JSON.parse(localStorage.getItem("shopzo_users")) || [];
+
+let currentUser =
+JSON.parse(localStorage.getItem("shopzo_currentUser")) || null;
+
+let orders =
+JSON.parse(localStorage.getItem("shopzo_orders")) || [];
+
+let currentCategory="All";
+
+
+/* ======================================
+   SAVE
+====================================== */
+
+function saveData(){
+
+localStorage.setItem(
+"shopzo_cart",
+JSON.stringify(cart)
+);
+
+localStorage.setItem(
+"shopzo_wishlist",
+JSON.stringify(wishlist)
+);
+
+localStorage.setItem(
+"shopzo_users",
+JSON.stringify(users)
+);
+
+localStorage.setItem(
+"shopzo_orders",
+JSON.stringify(orders)
+);
+
+if(currentUser){
+
+localStorage.setItem(
+"shopzo_currentUser",
+JSON.stringify(currentUser)
+);
+
+}else{
+
+localStorage.removeItem("shopzo_currentUser");
+
+}
+
+updateBadges();
+}
+
+
+/* ======================================
+   RENDER PRODUCTS
+====================================== */
+
+function renderProducts(list=products){
+
+const grid =
+document.getElementById("productGrid");
+
+if(!list.length){
+
+grid.innerHTML=`
+<div class="empty" style="grid-column:1/-1;">
+<h2>😔 No products found</h2>
+<p>Try another search or category.</p>
+</div>
+`;
+
+return;
+
+}
+
+grid.innerHTML=list.map(p=>`
+
+<div class="product">
+
+<div
+class="product-img"
+onclick="openProduct(${p.id})"
+style="cursor:pointer;"
+>
+
+<img
+src="${p.image}"
+alt="${p.name}"
+loading="lazy"
+>
+
+</div>
+
+<div class="product-info">
+
+<div
+class="product-title"
+onclick="openProduct(${p.id})"
+style="cursor:pointer;"
+>
+${p.name}
+</div>
+
+<div class="rating">
+⭐ ${p.rating}
+</div>
+
+<div class="price">
+₹${p.price}
+<span class="old-price">
+₹${p.old}
+</span>
+</div>
+
+<div class="discount">
+${Math.round((1-p.price/p.old)*100)}% OFF
+</div>
+
+<div class="product-actions">
+
+<button
+class="add"
+onclick="addToCart(${p.id})"
+>
+Add to Cart
+</button>
+
+<button
+class="wish ${wishlist.includes(p.id) ? 'active':''}"
+onclick="toggleWishlist(${p.id})"
+>
+${wishlist.includes(p.id) ? '❤️':'♡'}
 </button>
 
 </div>
 
 </div>
 
-
-<!-- ================= TOAST ================= -->
-
-<div class="toast" id="toast"></div>
-
-
-<!-- ================= MOBILE NAV ================= -->
-
-<div class="mobile-nav">
-
-<div onclick="scrollProducts()">
-<span>🏠</span>
-Home
 </div>
 
-<div onclick="filterProducts('all')">
-<span>🛍️</span>
-Shop
-</div>
+`).join("");
 
-<div onclick="showToast('❤️ Wishlist')">
-<span>♡</span>
-Wishlist
-</div>
-
-<div onclick="openCart()">
-<span>🛒</span>
-Cart
-</div>
-
-<div onclick="openLogin()">
-<span>👤</span>
-Account
-</div>
-
-</div>
-
-
-<script>
-
-/* ================= DATA ================= */
-
-let cart=JSON.parse(localStorage.getItem("shopzoCart")||"[]");
-
-let recent=JSON.parse(localStorage.getItem("shopzoRecent")||"[]");
-
-let discountAmount=0;
-
-let currentProduct=null;
-
-
-/* ================= UTILITIES ================= */
-
-function saveCart(){
-    localStorage.setItem("shopzoCart",JSON.stringify(cart));
-}
-
-function showToast(message){
-
-    const toast=document.getElementById("toast");
-
-    toast.innerText=message;
-
-    toast.classList.add("show");
-
-    setTimeout(()=>{
-        toast.classList.remove("show");
-    },2300);
 }
 
 
-/* ================= CART ================= */
+/* ======================================
+   CATEGORY
+====================================== */
 
-function addCart(name,price,image){
+function filterCategory(category,btn){
 
-    let item=cart.find(x=>x.name===name);
+currentCategory=category;
 
-    if(item){
-        item.qty++;
-    }else{
-        cart.push({
-            name,
-            price,
-            image,
-            qty:1
-        });
-    }
+if(btn){
 
-    saveCart();
-    updateCart();
+document
+.querySelectorAll(".nav button")
+.forEach(b=>b.classList.remove("active"));
 
-    showToast("✓ Product added to cart");
+btn.classList.add("active");
+
+}
+
+const list =
+category==="All"
+? products
+: products.filter(p=>p.category===category);
+
+renderProducts(list);
+
+document
+.getElementById("productsSection")
+.scrollIntoView({
+behavior:"smooth"
+});
+
 }
 
 
-function updateCart(){
-
-    let count=0;
-    let subtotal=0;
-
-    cart.forEach(item=>{
-        count+=item.qty;
-        subtotal+=item.price*item.qty;
-    });
-
-    document.getElementById("cartCount").innerText=count;
-
-    document.getElementById("subtotal").innerText=
-        "₹"+subtotal.toLocaleString("en-IN");
-
-    document.getElementById("discount").innerText=
-        "-₹"+discountAmount.toLocaleString("en-IN");
-
-    document.getElementById("cartTotal").innerText=
-        "₹"+Math.max(0,subtotal-discountAmount)
-        .toLocaleString("en-IN");
-
-    let list=document.getElementById("cartList");
-
-    if(cart.length===0){
-
-        list.innerHTML=`
-        <div style="text-align:center;padding:70px 10px;color:#777">
-        <div style="font-size:55px">🛒</div>
-        <h3>Your cart is empty</h3>
-        <p>Add something you like.</p>
-        </div>`;
-
-        return;
-    }
-
-    list.innerHTML="";
-
-    cart.forEach((item,index)=>{
-
-        list.innerHTML+=`
-
-        <div class="cart-item">
-
-        <img src="${item.image}">
-
-        <div class="cart-info">
-
-        <h4>${item.name}</h4>
-
-        <strong>
-        ₹${item.price.toLocaleString("en-IN")}
-        </strong>
-
-        <div class="qty">
-
-        <button onclick="changeQty(${index},-1)">−</button>
-
-        <span>${item.qty}</span>
-
-        <button onclick="changeQty(${index},1)">+</button>
-
-        </div>
-
-        <button class="remove"
-        onclick="removeCart(${index})">
-        Remove
-        </button>
-
-        </div>
-
-        </div>
-
-        `;
-    });
-}
-
-
-function changeQty(index,value){
-
-    cart[index].qty+=value;
-
-    if(cart[index].qty<=0){
-        cart.splice(index,1);
-    }
-
-    saveCart();
-    updateCart();
-}
-
-
-function removeCart(index){
-
-    cart.splice(index,1);
-
-    saveCart();
-    updateCart();
-
-    showToast("Product removed");
-}
-
-
-function openCart(){
-
-    updateCart();
-
-    document.getElementById("cartOverlay")
-    .classList.add("show");
-}
-
-
-function closeCart(){
-
-    document.getElementById("cartOverlay")
-    .classList.remove("show");
-}
-
-
-/* ================= COUPON ================= */
-
-function applyCoupon(){
-
-    let code=document.getElementById("couponInput")
-        .value
-        .trim()
-        .toUpperCase();
-
-    let subtotal=cart.reduce(
-        (sum,item)=>sum+item.price*item.qty,
-        0
-    );
-
-    if(code==="SHOPZO10"){
-
-        discountAmount=Math.round(subtotal*.10);
-
-        showToast("🎉 10% coupon applied");
-
-    }else if(code==="WELCOME100"){
-
-        discountAmount=Math.min(100,subtotal);
-
-        showToast("🎉 ₹100 discount applied");
-
-    }else{
-
-        discountAmount=0;
-
-        showToast("Invalid coupon code");
-
-    }
-
-    updateCart();
-}
-
-
-/* ================= CHECKOUT ================= */
-
-function openCheckout(){
-
-    if(cart.length===0){
-
-        showToast("Your cart is empty");
-
-        return;
-    }
-
-    closeCart();
-
-    document.getElementById("checkoutModal")
-    .classList.add("show");
-}
-
-
-function closeCheckout(){
-
-    document.getElementById("checkoutModal")
-    .classList.remove("show");
-}
-
-
-function selectPayment(element){
-
-    document.querySelectorAll(".payment-option")
-    .forEach(x=>x.classList.remove("selected"));
-
-    element.classList.add("selected");
-}
-
-
-function placeOrder(){
-
-    let name=document.getElementById("customerName").value;
-
-    if(!name){
-
-        showToast("Please enter your name");
-
-        return;
-    }
-
-    cart=[];
-
-    discountAmount=0;
-
-    saveCart();
-
-    updateCart();
-
-    closeCheckout();
-
-    alert(
-`🎉 ORDER PLACED!
-
-Thank you ${name} ❤️
-
-Your SHOPZO order has been placed successfully.
-
-Order ID: SZ${Date.now().toString().slice(-8)}`
-    );
-}
-
-
-/* ================= SEARCH ================= */
+/* ======================================
+   SEARCH
+====================================== */
 
 function searchProducts(){
 
-    let value=document.getElementById("searchInput")
-        .value
-        .toLowerCase();
+const q =
+document
+.getElementById("searchInput")
+.value
+.toLowerCase()
+.trim();
 
-    let suggestion=document.getElementById("suggestions");
+let list=products;
 
-    document.querySelectorAll("#productGrid .product")
-    .forEach(card=>{
+if(currentCategory!=="All"){
 
-        let name=card.dataset.name.toLowerCase();
+list=list.filter(
+p=>p.category===currentCategory
+);
 
-        card.style.display=
-            name.includes(value)
-            ?"block"
-            :"none";
+}
 
-    });
+if(q){
 
-    if(value.length>0){
+list=list.filter(
+p=>
+p.name.toLowerCase().includes(q) ||
+p.category.toLowerCase().includes(q)
+);
 
-        let products=[
-            "Smartphone 5G",
-            "Running Shoes",
-            "Women Dress",
-            "Headphones",
-            "Smart Watch",
-            "Makeup Kit",
-            "T Shirt"
-        ];
+}
 
-        let matches=products.filter(x=>
-            x.toLowerCase().includes(value)
-        );
+renderProducts(list);
 
-        suggestion.innerHTML=matches.map(x=>
-            `<div onclick="selectSuggestion('${x}')">🔍 ${x}</div>`
-        ).join("");
-
-        suggestion.style.display=
-            matches.length?"block":"none";
-
-    }else{
-
-        suggestion.style.display="none";
-
-    }
 }
 
 
-function showSuggestions(){
+/* ======================================
+   CART
+====================================== */
 
-    if(document.getElementById("searchInput").value){
-        searchProducts();
-    }
+function addToCart(id){
+
+const item =
+cart.find(x=>x.id===id);
+
+if(item){
+
+item.qty++;
+
+}else{
+
+cart.push({
+id:id,
+qty:1
+});
+
+}
+
+saveData();
+
+showToast("🛒 Added to cart");
+
 }
 
 
-function selectSuggestion(value){
+function changeQty(id,amount){
 
-    document.getElementById("searchInput").value=value;
+const item =
+cart.find(x=>x.id===id);
 
-    document.getElementById("suggestions")
-        .style.display="none";
+if(!item) return;
 
-    searchProducts();
+item.qty+=amount;
+
+if(item.qty<=0){
+
+cart=
+cart.filter(x=>x.id!==id);
+
+}
+
+saveData();
+
+renderCart();
+
 }
 
 
-/* ================= CATEGORY ================= */
+function removeCart(id){
 
-function filterProducts(category){
+cart=
+cart.filter(x=>x.id!==id);
 
-    document.querySelectorAll("#productGrid .product")
-    .forEach(card=>{
+saveData();
 
-        card.style.display=
-            category==="all" ||
-            card.dataset.category===category
-            ?"block"
-            :"none";
+renderCart();
 
-    });
+showToast("Item removed");
 
-    document.getElementById("categoryFilter").value=category;
-
-    scrollProducts();
 }
 
 
-function applyFilters(){
+function cartTotal(){
 
-    let category=
-        document.getElementById("categoryFilter").value;
+return cart.reduce(
 
-    let max=
-        Number(document.getElementById("maxPrice").value);
+(total,item)=>{
 
-    document.querySelectorAll("#productGrid .product")
-    .forEach(card=>{
+const p=
+products.find(x=>x.id===item.id);
 
-        let price=Number(card.dataset.price);
+return total+p.price*item.qty;
 
-        let matchCategory=
-            category==="all" ||
-            card.dataset.category===category;
+},
 
-        let matchPrice=
-            !max || price<=max;
+0
 
-        card.style.display=
-            matchCategory && matchPrice
-            ?"block"
-            :"none";
+);
 
-    });
 }
 
 
-/* ================= SORT ================= */
+function renderCart(){
 
-function sortProducts(){
+const box =
+document.getElementById("cartContent");
 
-    let type=
-        document.getElementById("sortFilter").value;
+if(!cart.length){
 
-    let grid=document.getElementById("productGrid");
+box.innerHTML=`
+<div class="empty">
+<div style="font-size:50px;">🛒</div>
+<h3>Your cart is empty</h3>
+<p>Add some products to continue.</p>
+</div>
+`;
 
-    let products=[
-        ...grid.querySelectorAll(".product")
-    ];
+return;
 
-    products.sort((a,b)=>{
+}
 
-        if(type==="low"){
-            return Number(a.dataset.price)-
-                   Number(b.dataset.price);
-        }
+let html="";
 
-        if(type==="high"){
-            return Number(b.dataset.price)-
-                   Number(a.dataset.price);
-        }
+cart.forEach(item=>{
 
-        if(type==="rating"){
-            return Number(b.dataset.rating)-
-                   Number(a.dataset.rating);
-        }
+const p=
+products.find(x=>x.id===item.id);
 
-        return 0;
-    });
+html+=`
 
-    products.forEach(x=>grid.appendChild(x));
+<div class="cart-item">
+
+<img
+class="cart-img"
+src="${p.image}"
+>
+
+<div class="cart-details">
+
+<strong>
+${p.name}
+</strong>
+
+<div>
+₹${p.price}
+</div>
+
+<div class="qty">
+
+<button onclick="changeQty(${p.id},-1)">
+−
+</button>
+
+<strong>
+${item.qty}
+</strong>
+
+<button onclick="changeQty(${p.id},1)">
++
+</button>
+
+<button
+class="remove"
+onclick="removeCart(${p.id})"
+>
+Remove
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+
+html+=`
+
+<div class="total">
+
+<div class="total-row">
+<span>Subtotal</span>
+<strong>₹${cartTotal()}</strong>
+</div>
+
+<div class="total-row">
+<span>Delivery</span>
+<strong>${cartTotal()>=999 ? "FREE":"₹49"}</strong>
+</div>
+
+<div class="total-row final">
+<span>Total</span>
+<strong>
+₹${cartTotal()+(cartTotal()>=999?0:49)}
+</strong>
+</div>
+
+<button
+class="form-btn"
+style="margin-top:15px;"
+onclick="checkout()"
+>
+Proceed to Checkout
+</button>
+
+</div>
+
+`;
+
+box.innerHTML=html;
+
 }
 
 
-/* ================= WISHLIST ================= */
+/* ======================================
+   OPEN CART
+====================================== */
 
-function heart(button){
+function openCart(){
 
-    if(button.innerText==="♡"){
+renderCart();
 
-        button.innerText="♥";
-        button.style.color="#ff3f6c";
+openModal("cartOverlay");
 
-        showToast("❤️ Added to wishlist");
-
-    }else{
-
-        button.innerText="♡";
-        button.style.color="";
-
-        showToast("Removed from wishlist");
-
-    }
 }
 
 
-/* ================= PRODUCT DETAILS ================= */
+/* ======================================
+   WISHLIST
+====================================== */
 
-function details(
-    name,
-    price,
-    old,
-    rating,
-    category,
-    image,
-    description
+function toggleWishlist(id){
+
+if(wishlist.includes(id)){
+
+wishlist=
+wishlist.filter(x=>x!==id);
+
+showToast("💔 Removed from wishlist");
+
+}else{
+
+wishlist.push(id);
+
+showToast("❤️ Added to wishlist");
+
+}
+
+saveData();
+
+renderProducts(
+currentCategory==="All"
+?products
+:products.filter(p=>p.category===currentCategory)
+);
+
+}
+
+
+function renderWishlist(){
+
+const box =
+document.getElementById("wishContent");
+
+const list=
+products.filter(p=>wishlist.includes(p.id));
+
+if(!list.length){
+
+box.innerHTML=`
+<div class="empty">
+<div style="font-size:50px;">❤️</div>
+<h3>Your wishlist is empty</h3>
+<p>Save products you love here.</p>
+</div>
+`;
+
+return;
+
+}
+
+box.innerHTML=list.map(p=>`
+
+<div class="cart-item">
+
+<img
+class="cart-img"
+src="${p.image}"
+>
+
+<div class="cart-details">
+
+<strong>${p.name}</strong>
+
+<div>
+₹${p.price}
+</div>
+
+<button
+class="add"
+style="margin-top:8px;"
+onclick="addToCart(${p.id})"
+>
+Add to Cart
+</button>
+
+<button
+class="remove"
+style="margin-left:10px;"
+onclick="toggleWishlist(${p.id});renderWishlist();"
+>
+Remove ❤️
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+function openWishlist(){
+
+renderWishlist();
+
+openModal("wishOverlay");
+
+}
+
+
+/* ======================================
+   PRODUCT DETAILS
+====================================== */
+
+function openProduct(id){
+
+const p=
+products.find(x=>x.id===id);
+
+document.getElementById("detailContent").innerHTML=`
+
+<div class="detail">
+
+<div class="detail-img">
+
+<img src="${p.image}">
+
+</div>
+
+<div>
+
+<h2>${p.name}</h2>
+
+<div class="rating">
+⭐ ${p.rating} / 5
+</div>
+
+<div class="detail-price">
+₹${p.price}
+</div>
+
+<div style="color:#999;text-decoration:line-through;">
+₹${p.old}
+</div>
+
+<p class="detail-desc">
+${p.description}
+</p>
+
+<button
+class="big-add"
+onclick="addToCart(${p.id});closeModal('detailOverlay')"
+>
+🛒 Add to Cart
+</button>
+
+<button
+class="big-add"
+style="margin-top:10px;background:#ff3b65;"
+onclick="toggleWishlist(${p.id})"
+>
+❤️ Add to Wishlist
+</button>
+
+</div>
+
+</div>
+
+`;
+
+openModal("detailOverlay");
+
+}
+
+
+/* ======================================
+   CHECKOUT
+====================================== */
+
+function checkout(){
+
+if(!cart.length){
+
+showToast("Cart is empty");
+
+return;
+
+}
+
+closeModal("cartOverlay");
+
+if(!currentUser){
+
+showToast("Please login first");
+
+setTimeout(
+()=>openAccount(),
+500
+);
+
+return;
+
+}
+
+document.getElementById("checkoutName").value=
+currentUser.name || "";
+
+openModal("checkoutOverlay");
+
+}
+
+
+function placeOrder(e){
+
+e.preventDefault();
+
+const order={
+
+id:"ORD"+Date.now(),
+
+user:currentUser.email,
+
+name:document.getElementById("checkoutName").value,
+
+phone:document.getElementById("checkoutPhone").value,
+
+address:document.getElementById("checkoutAddress").value,
+
+payment:document.getElementById("payment").value,
+
+items:[...cart],
+
+total:cartTotal()+(cartTotal()>=999?0:49),
+
+date:new Date().toLocaleString(),
+
+status:"Order Placed"
+
+};
+
+orders.push(order);
+
+cart=[];
+
+saveData();
+
+closeModal("checkoutOverlay");
+
+showToast("🎉 Order placed successfully!");
+
+}
+
+
+/* ======================================
+   ACCOUNT
+====================================== */
+
+function openAccount(){
+
+if(currentUser){
+
+showProfile();
+
+}else{
+
+showLogin();
+
+}
+
+openModal("accountOverlay");
+
+}
+
+
+/* ======================================
+   LOGIN
+====================================== */
+
+function showLogin(){
+
+document.getElementById("accountContent").innerHTML=`
+
+<h2>👤 Login to SHOPZO</h2>
+
+<form onsubmit="login(event)">
+
+<div class="form-group">
+<label>Email</label>
+<input
+type="email"
+id="loginEmail"
+required
+placeholder="Enter email"
+>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input
+type="password"
+id="loginPassword"
+required
+placeholder="Enter password"
+>
+</div>
+
+<button class="form-btn">
+Login
+</button>
+
+</form>
+
+<div class="switch">
+Don't have an account?
+<span onclick="showSignup()">
+Create Account
+</span>
+</div>
+
+`;
+
+}
+
+
+/* ======================================
+   SIGNUP
+====================================== */
+
+function showSignup(){
+
+document.getElementById("accountContent").innerHTML=`
+
+<h2>📝 Create Account</h2>
+
+<form onsubmit="signup(event)">
+
+<div class="form-group">
+<label>Full Name</label>
+<input
+id="signupName"
+required
+placeholder="Your name"
+>
+</div>
+
+<div class="form-group">
+<label>Email</label>
+<input
+type="email"
+id="signupEmail"
+required
+placeholder="Email address"
+>
+</div>
+
+<div class="form-group">
+<label>Password</label>
+<input
+type="password"
+id="signupPassword"
+required
+minlength="6"
+placeholder="Minimum 6 characters"
+>
+</div>
+
+<button class="form-btn">
+Create Account
+</button>
+
+</form>
+
+<div class="switch">
+Already have an account?
+<span onclick="showLogin()">
+Login
+</span>
+</div>
+
+`;
+
+}
+
+
+/* ======================================
+   SIGNUP FUNCTION
+====================================== */
+
+function signup(e){
+
+e.preventDefault();
+
+const name=
+document.getElementById("signupName").value.trim();
+
+const email=
+document.getElementById("signupEmail").value.trim().toLowerCase();
+
+const password=
+document.getElementById("signupPassword").value;
+
+if(
+users.some(u=>u.email===email)
 ){
 
-    currentProduct={
-        name,
-        price,
-        image
-    };
+showToast("Email already registered");
 
-    document.getElementById("detailsName")
-        .innerText=name;
+return;
 
-    document.getElementById("detailsPrice")
-        .innerText=
-        "₹"+price.toLocaleString("en-IN");
+}
 
-    document.getElementById("detailsRating")
-        .innerText=rating+" ★";
+const user={
+name,
+email,
+password
+};
 
-    document.getElementById("detailsImage")
-        .src=image;
+users.push(user);
 
-    document.getElementById("detailsDescription")
-        .innerText=description;
+currentUser={
+name,
+email
+};
 
-    document.getElementById("detailsModal")
-        .classList.add("show");
+saveData();
 
-    addRecent(name,image);
+updateUserButton();
+
+closeModal("accountOverlay");
+
+showToast("🎉 Account created!");
+
 }
 
 
-function closeDetails(){
+/* ======================================
+   LOGIN FUNCTION
+====================================== */
 
-    document.getElementById("detailsModal")
-        .classList.remove("show");
+function login(e){
+
+e.preventDefault();
+
+const email=
+document
+.getElementById("loginEmail")
+.value
+.trim()
+.toLowerCase();
+
+const password=
+document
+.getElementById("loginPassword")
+.value;
+
+const user=
+users.find(
+u=>
+u.email===email &&
+u.password===password
+);
+
+if(!user){
+
+showToast("❌ Wrong email or password");
+
+return;
+
+}
+
+currentUser={
+name:user.name,
+email:user.email
+};
+
+saveData();
+
+updateUserButton();
+
+closeModal("accountOverlay");
+
+showToast("✅ Login successful!");
+
 }
 
 
-function selectOption(button){
+/* ======================================
+   PROFILE
+====================================== */
 
-    button.parentElement
-        .querySelectorAll(".option")
-        .forEach(x=>x.classList.remove("selected"));
+function showProfile(){
 
-    button.classList.add("selected");
+const first=
+currentUser.name
+?currentUser.name.charAt(0).toUpperCase()
+:"U";
+
+document.getElementById("accountContent").innerHTML=`
+
+<div class="profile-head">
+
+<div class="avatar">
+${first}
+</div>
+
+<h2>
+${currentUser.name}
+</h2>
+
+<p style="color:var(--muted);">
+${currentUser.email}
+</p>
+
+</div>
+
+<div class="profile-menu">
+
+<button onclick="showOrders()">
+📦 My Orders
+</button>
+
+<button onclick="openWishlist();closeModal('accountOverlay')">
+❤️ My Wishlist
+</button>
+
+<button onclick="openCart();closeModal('accountOverlay')">
+🛒 My Cart
+</button>
+
+<button onclick="logout()">
+🚪 Logout
+</button>
+
+</div>
+
+`;
+
 }
 
 
-function detailAdd(){
+/* ======================================
+   ORDERS
+====================================== */
 
-    if(currentProduct){
+function showOrders(){
 
-        addCart(
-            currentProduct.name,
-            currentProduct.price,
-            currentProduct.image
-        );
+const myOrders=
+orders.filter(
+o=>o.user===currentUser.email
+);
 
-        closeDetails();
-    }
+if(!myOrders.length){
+
+document.getElementById("accountContent").innerHTML=`
+
+<h2>📦 My Orders</h2>
+
+<div class="empty">
+<div style="font-size:50px;">📦</div>
+<h3>No orders yet</h3>
+<p>Your orders will appear here.</p>
+</div>
+
+<div class="switch">
+<span onclick="showProfile()">
+← Back to Profile
+</span>
+</div>
+
+`;
+
+return;
+
+}
+
+document.getElementById("accountContent").innerHTML=`
+
+<h2>📦 My Orders</h2>
+
+${myOrders.map(o=>`
+
+<div style="
+border:1px solid var(--border);
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+">
+
+<strong>
+${o.id}
+</strong>
+
+<p style="color:var(--muted);">
+${o.date}
+</p>
+
+<p>
+Status:
+<strong style="color:var(--success);">
+${o.status}
+</strong>
+</p>
+
+<p>
+Total:
+<strong>
+₹${o.total}
+</strong>
+</p>
+
+</div>
+
+`).join("")}
+
+<div class="switch">
+<span onclick="showProfile()">
+← Back to Profile
+</span>
+</div>
+
+`;
+
 }
 
 
-function detailBuy(){
+/* ======================================
+   LOGOUT
+====================================== */
 
-    detailAdd();
+function logout(){
 
-    openCheckout();
+currentUser=null;
+
+localStorage.removeItem(
+"shopzo_currentUser"
+);
+
+updateUserButton();
+
+closeModal("accountOverlay");
+
+showToast("👋 Logged out");
+
 }
 
 
-/* ================= RECENT ================= */
+/* ======================================
+   USER BUTTON
+====================================== */
 
-function addRecent(name,image){
+function updateUserButton(){
 
-    recent=recent.filter(x=>x.name!==name);
+document.getElementById(
+"userButtonText"
+).innerText=
+currentUser
+?currentUser.name.split(" ")[0]
+:"Login";
 
-    recent.unshift({
-        name,
-        image
-    });
-
-    recent=recent.slice(0,6);
-
-    localStorage.setItem(
-        "shopzoRecent",
-        JSON.stringify(recent)
-    );
-
-    renderRecent();
 }
 
 
-function renderRecent(){
+/* ======================================
+   MODALS
+====================================== */
 
-    let box=document.getElementById("recent");
+function openModal(id){
 
-    if(recent.length===0){
+document
+.getElementById(id)
+.classList.add("show");
 
-        box.innerHTML=
-        "<p style='color:#777'>Your recently viewed products will appear here.</p>";
+document.body.style.overflow="hidden";
 
-        return;
-    }
-
-    box.innerHTML=recent.map(item=>`
-
-    <div class="recent-card">
-
-    <img src="${item.image}">
-
-    <p>${item.name}</p>
-
-    </div>
-
-    `).join("");
 }
 
 
-/* ================= LOGIN ================= */
+function closeModal(id){
 
-function openLogin(){
+document
+.getElementById(id)
+.classList.remove("show");
 
-    document.getElementById("loginModal")
-        .classList.add("show");
+document.body.style.overflow="";
+
 }
 
 
-function closeLogin(){
+/* ======================================
+   CLICK OUTSIDE MODAL
+====================================== */
 
-    document.getElementById("loginModal")
-        .classList.remove("show");
+document.querySelectorAll(".overlay")
+.forEach(overlay=>{
+
+overlay.addEventListener(
+"click",
+function(e){
+
+if(e.target===overlay){
+
+closeModal(overlay.id);
+
 }
 
-
-function login(){
-
-    showToast("✓ Demo login successful");
-
-    closeLogin();
 }
+);
+
+});
 
 
-/* ================= DARK MODE ================= */
+/* ======================================
+   DARK MODE
+====================================== */
 
 function toggleDark(){
 
-    document.body.classList.toggle("dark");
+document.body.classList.toggle("dark");
 
-    localStorage.setItem(
-        "shopzoDark",
-        document.body.classList.contains("dark")
-    );
+localStorage.setItem(
+"shopzo_dark",
+document.body.classList.contains("dark")
+);
 
-    showToast(
-        document.body.classList.contains("dark")
-        ?"🌙 Dark mode"
-        :"☀️ Light mode"
-    );
 }
 
 
-if(localStorage.getItem("shopzoDark")==="true"){
-    document.body.classList.add("dark");
+/* ======================================
+   HOME
+====================================== */
+
+function goHome(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
 }
 
 
-/* ================= SCROLL ================= */
+/* ======================================
+   TOAST
+====================================== */
 
-function scrollProducts(){
+let toastTimer;
 
-    document.getElementById("productsSection")
-    .scrollIntoView({
-        behavior:"smooth"
-    });
+function showToast(message){
+
+const toast=
+document.getElementById("toast");
+
+toast.innerText=message;
+
+toast.classList.add("show");
+
+clearTimeout(toastTimer);
+
+toastTimer=
+setTimeout(
+()=>{
+toast.classList.remove("show");
+},
+2200
+);
+
 }
 
 
-/* ================= TIMER ================= */
+/* ======================================
+   BADGES
+====================================== */
 
-let seconds=5*60*60;
+function updateBadges(){
 
-setInterval(()=>{
+const cartQty=
+cart.reduce(
+(sum,item)=>sum+item.qty,
+0
+);
 
-    let h=Math.floor(seconds/3600);
+document.getElementById(
+"cartCount"
+).innerText=cartQty;
 
-    let m=Math.floor((seconds%3600)/60);
+document.getElementById(
+"wishCount"
+).innerText=wishlist.length;
 
-    let s=seconds%60;
-
-    document.getElementById("timer")
-        .innerText=
-        String(h).padStart(2,"0")+":"+
-        String(m).padStart(2,"0")+":"+
-        String(s).padStart(2,"0");
-
-    if(seconds>0)seconds--;
-
-},1000);
-
-
-/* ================= OUTSIDE CLICK ================= */
-
-document.getElementById("cartOverlay")
-.addEventListener("click",e=>{
-
-    if(e.target.id==="cartOverlay"){
-        closeCart();
-    }
-
-});
+}
 
 
-document.getElementById("detailsModal")
-.addEventListener("click",e=>{
+/* ======================================
+   INIT
+====================================== */
 
-    if(e.target.id==="detailsModal"){
-        closeDetails();
-    }
+if(
+localStorage.getItem("shopzo_dark")==="true"
+){
 
-});
+document.body.classList.add("dark");
 
+}
 
-document.getElementById("loginModal")
-.addEventListener("click",e=>{
+document.getElementById("year").innerText=
+new Date().getFullYear();
 
-    if(e.target.id==="loginModal"){
-        closeLogin();
-    }
+renderProducts();
 
-});
+updateBadges();
 
-
-document.getElementById("checkoutModal")
-.addEventListener("click",e=>{
-
-    if(e.target.id==="checkoutModal"){
-        closeCheckout();
-    }
-
-});
-
-
-document.addEventListener("click",e=>{
-
-    if(!e.target.closest(".search-wrap")){
-
-        document.getElementById("suggestions")
-            .style.display="none";
-
-    }
-
-});
-
-
-/* ================= START ================= */
-
-updateCart();
-renderRecent();
+updateUserButton();
 
 </script>
 
